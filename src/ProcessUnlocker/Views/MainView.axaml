@@ -1,0 +1,38 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:ProcessUnlocker.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="200" d:DesignHeight="400"
+        x:Class="ProcessUnlocker.Views.MainView"
+        Title="ProcessUnlocker"
+        x:DataType="vm:MainWindowViewModel"
+        CanResize="True">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <Panel Width="200" Height="400">
+        <ListBox
+            ItemsSource="{Binding Processes.ItemsSource}"
+            SelectedItems="{Binding Processes.SelectedItems}"
+            Width="700" Height="250" SelectionMode="Multiple" />
+
+        <Panel>
+            <Button
+                HorizontalAlignment="Left"
+                VerticalAlignment="Bottom"
+                Command="{Binding KillProcess}">
+                Убить процесс
+            </Button>
+            <Button
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Command="{Binding KillAllProcesses}">
+                Убить все
+            </Button>
+        </Panel>
+
+    </Panel>
+</Window>
